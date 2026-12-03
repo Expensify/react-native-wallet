@@ -22,7 +22,7 @@ This library handles the UAPP flow automatically. You just need to set up a hand
 
 ## Setup
 
-UAPP is always enabled on Android, so `addCardToGoogleWallet()` requires a payment credentials handler as its second argument:
+UAPP is enabled per card with `isGoogleOpaquePaymentCardSupported: true` in the card data. Without it, Google Wallet only asks for the TSP OPC and the handler is not called. `addCardToGoogleWallet()` always takes a payment credentials handler as its second argument:
 
 ```typescript
 import { addCardToGoogleWallet } from '@expensify/react-native-wallet';
@@ -52,7 +52,7 @@ const handlePaymentCredentials = async (data) => {
 };
 
 // Pass the handler when adding a card
-const status = await addCardToGoogleWallet(cardData, handlePaymentCredentials);
+const status = await addCardToGoogleWallet({...cardData, isGoogleOpaquePaymentCardSupported: true}, handlePaymentCredentials);
 ```
 
 ## Backend Implementation
@@ -128,7 +128,7 @@ The handler is only called when Google Wallet requests a Google OPC, and it must
 **Example:**
 ```typescript
 const status = await addCardToGoogleWallet(
-  cardData,
+  {...cardData, isGoogleOpaquePaymentCardSupported: true},
   async (data) => {
     const credentials = await fetchCredentialsFromBackend(data);
     return credentials;
@@ -138,11 +138,13 @@ const status = await addCardToGoogleWallet(
 
 ### AndroidCardData Optional Fields
 
-When using UAPP with `addCardToGoogleWallet()`, the `AndroidCardData` object supports two optional boolean fields:
+When using UAPP with `addCardToGoogleWallet()`, the `AndroidCardData` object supports these optional boolean fields:
 
 - **`isVirtualCard?: boolean`** - Set to `true` if provisioning a virtual card (digitally-generated card number linked to a physical card account). Virtual cards provide enhanced security for online transactions.
 
 - **`isBounceProvisioned?: boolean`** - Set to `true` if the card was initially provisioned through Google Wallet and is now being completed through your app. This is used in bounce provisioning flows where users start in Google Wallet and are redirected to your app for additional verification.
+
+- **`isGoogleOpaquePaymentCardSupported?: boolean`** - Set to `true` to run the UAPP flow for this card. Defaults to `false`, which skips UAPP and never calls the payment credentials handler.
 
 For more details, see the [AndroidCardData Optional Fields](../README.md#androidcarddata-optional-fields) section in the main documentation.
 
