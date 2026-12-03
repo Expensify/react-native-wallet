@@ -389,9 +389,9 @@ class WalletModule internal constructor(context: ReactApplicationContext) :
         return future
       }
 
-      // This switch enables the UAPP flow
+      // This switch enables the UAPP flow, without it Google Wallet only asks for the TSP OPC
       override fun getGoogleOpaquePaymentCardSupported(): Boolean {
-        return true
+        return cardData.isGoogleOpaquePaymentCardSupported
       }
     }
   }

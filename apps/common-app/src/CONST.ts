@@ -19,6 +19,7 @@ const AndroidDummyCardData: AndroidCardData = {
   userAddress: dummyAddress,
   isVirtualCard: false,
   isBounceProvisioned: false,
+  isGoogleOpaquePaymentCardSupported: true,
 };
 
 const AndroidDummyResumeCardData: AndroidResumeCardData = {

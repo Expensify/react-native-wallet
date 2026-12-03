@@ -31,6 +31,8 @@ object Utils {
 
     val isVirtual = if (hasKey("isVirtualCard")) this.getBoolean("isVirtualCard") else false
     val isBounce = if (hasKey("isBounceProvisioned")) this.getBoolean("isBounceProvisioned") else false
+    val isGoogleOpcSupported =
+      if (hasKey("isGoogleOpaquePaymentCardSupported")) this.getBoolean("isGoogleOpaquePaymentCardSupported") else false
 
     return CardData(
       network = this.getString("network") ?: "",
@@ -40,6 +42,7 @@ object Utils {
       userAddress = userAddress,
       isVirtualCard = isVirtual,
       isBounceProvisioned = isBounce,
+      isGoogleOpaquePaymentCardSupported = isGoogleOpcSupported,
     )
   }
 

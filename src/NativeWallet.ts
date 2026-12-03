@@ -29,6 +29,7 @@ type AndroidCardData = {
   userAddress: UserAddress;
   isVirtualCard?: boolean;
   isBounceProvisioned?: boolean;
+  isGoogleOpaquePaymentCardSupported?: boolean;
 };
 
 type AndroidResumeCardData = {

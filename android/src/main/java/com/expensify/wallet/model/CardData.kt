@@ -11,4 +11,5 @@ data class CardData(
   val userAddress: UserAddress,
   val isVirtualCard: Boolean = false,
   val isBounceProvisioned: Boolean = false,
+  val isGoogleOpaquePaymentCardSupported: Boolean = false,
 )
