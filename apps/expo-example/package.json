@@ -39,7 +39,8 @@
 		"metro-symbolicate": "0.83.8",
 		"metro-transform-plugins": "0.83.8",
 		"metro-transform-worker": "0.83.8",
-		"postcss": "^8.5.23"
+		"postcss": "^8.5.23",
+		"tar": "^8.0.2"
 	},
 	"private": true
 }
