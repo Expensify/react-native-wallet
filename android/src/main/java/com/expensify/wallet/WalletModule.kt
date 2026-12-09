@@ -5,6 +5,7 @@ import android.app.Activity.RESULT_CANCELED
 import android.app.Activity.RESULT_OK
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.util.Log
 import androidx.core.content.IntentCompat
 import com.expensify.wallet.Utils.getAsyncResult
 import com.expensify.wallet.Utils.toCardData
@@ -154,7 +155,8 @@ class WalletModule internal constructor(context: ReactApplicationContext) :
       sendCardActivatedEvent("activated", successfulOutcome?.issuerTokenId)
       promise?.resolve(TokenizationStatus.SUCCESS.code)
     } else {
-      promise?.reject(E_OPERATION_FAILED, "Card not saved. Status: ${result.cardStatus}")
+      Log.w(NAME, "Card not saved. Status: ${result.cardStatus}")
+      promise?.resolve(TokenizationStatus.ERROR.code)
     }
   }
 
@@ -180,7 +182,8 @@ class WalletModule internal constructor(context: ReactApplicationContext) :
       sendCardActivatedEvent("activated", tokenId)
       promise?.resolve(TokenizationStatus.SUCCESS.code)
     } else {
-      promise?.reject(E_OPERATION_FAILED, "Card not saved")
+      Log.w(NAME, "Card not saved")
+      promise?.resolve(TokenizationStatus.ERROR.code)
     }
   }
 
@@ -334,7 +337,8 @@ class WalletModule internal constructor(context: ReactApplicationContext) :
         }
         .addOnFailureListener { e ->
           pendingPushTokenizePromise = null
-          promise.reject(E_OPERATION_FAILED, "Google Pay API Error: ${e.message}")
+          Log.w(NAME, "Google Pay API Error", e)
+          promise.resolve(TokenizationStatus.ERROR.code)
         }
     } catch (e: java.lang.Exception) {
       pendingPushTokenizePromise = null
