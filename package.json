@@ -15,6 +15,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "app.plugin.js",
     "plugins",
     "react-native.config.js",
@@ -196,5 +197,8 @@
     "android": {
       "javaPackageName": "com.expensify.wallet"
     }
+  },
+  "swiftpmConfig": {
+    "name": "react-native-wallet"
   }
 }
