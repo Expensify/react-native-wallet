@@ -8,11 +8,22 @@
 #import <react_native_wallet-Swift.h>
 #endif
 
-_Static_assert((NSInteger)RNWalletOperationResultDeclined == (NSInteger)OperationResultDeclined, "RNWalletOperationResult must match OperationResult");
-_Static_assert((NSInteger)RNWalletOperationResultCompleted == (NSInteger)OperationResultCompleted, "RNWalletOperationResult must match OperationResult");
-_Static_assert((NSInteger)RNWalletOperationResultCanceled == (NSInteger)OperationResultCanceled, "RNWalletOperationResult must match OperationResult");
-_Static_assert((NSInteger)RNWalletOperationResultRetry == (NSInteger)OperationResultRetry, "RNWalletOperationResult must match OperationResult");
-_Static_assert((NSInteger)RNWalletOperationResultError == (NSInteger)OperationResultError, "RNWalletOperationResult must match OperationResult");
+// No default case, so -Wswitch flags a new OperationResult case that is missing here.
+static RNWalletOperationResult RNWalletOperationResultFromSwift(OperationResult result) {
+  switch (result) {
+    case OperationResultDeclined:
+      return RNWalletOperationResultDeclined;
+    case OperationResultCompleted:
+      return RNWalletOperationResultCompleted;
+    case OperationResultCanceled:
+      return RNWalletOperationResultCanceled;
+    case OperationResultRetry:
+      return RNWalletOperationResultRetry;
+    case OperationResultError:
+      return RNWalletOperationResultError;
+  }
+  return RNWalletOperationResultError;
+}
 
 @interface RNWalletManagerBridge () <WalletDelegate>
 @end
@@ -44,13 +55,13 @@ _Static_assert((NSInteger)RNWalletOperationResultError == (NSInteger)OperationRe
 
 - (void)IOSPresentAddPaymentPassViewWithCardData:(NSDictionary *)cardData completion:(RNWalletCompletion)completion {
   [walletManager IOSPresentAddPaymentPassViewWithCardData:cardData completion:^(OperationResult result, NSDictionary *data) {
-    completion((RNWalletOperationResult)result, data);
+    completion(RNWalletOperationResultFromSwift(result), data);
   }];
 }
 
 - (void)IOSHandleAddPaymentPassResponseWithPayload:(NSDictionary *)payload completion:(RNWalletCompletion)completion {
   [walletManager IOSHandleAddPaymentPassResponseWithPayload:payload completion:^(OperationResult result, NSDictionary *data) {
-    completion((RNWalletOperationResult)result, data);
+    completion(RNWalletOperationResultFromSwift(result), data);
   }];
 }
 
@@ -72,7 +83,7 @@ _Static_assert((NSInteger)RNWalletOperationResultError == (NSInteger)OperationRe
 
 - (void)activateAppleWalletPassWithPassData:(NSDictionary *)passData completion:(RNWalletCompletion)completion {
   [walletManager activateAppleWalletPassWithPassData:passData completion:^(OperationResult result, NSDictionary *data) {
-    completion((RNWalletOperationResult)result, data);
+    completion(RNWalletOperationResultFromSwift(result), data);
   }];
 }
 

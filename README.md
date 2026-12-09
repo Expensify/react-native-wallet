@@ -151,6 +151,16 @@ npx expo run:ios
 npx expo run:android
 ```
 
+### Swift Package Manager
+
+The package ships a `Package.swift` next to the podspec, so CocoaPods keeps working without changes. In an app that uses React Native's Swift Package Manager integration (tested on React Native 0.88.1), it is linked like other native dependencies. From the app root, run:
+
+```sh
+npx react-native spm
+```
+
+On the first run it sets up Swift Package Manager (add `--deintegrate` to migrate an existing CocoaPods app). Run it again after installing or upgrading packages.
+
 
 
 ## Required data

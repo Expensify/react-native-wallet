@@ -18,6 +18,7 @@ typedef void (^RNWalletCompletion)(RNWalletOperationResult result, NSDictionary 
 @end
 
 // Swift Package Manager does not expose the Swift header to Objective-C++, so RNWallet.mm calls WalletManager through this class.
+// A new WalletManager method used by RNWallet.mm needs a wrapper here and in RNWalletManagerBridge.m.
 @interface RNWalletManagerBridge : NSObject
 
 @property (nonatomic, weak, nullable) id<RNWalletManagerBridgeDelegate> delegate;

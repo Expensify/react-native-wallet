@@ -6,11 +6,11 @@ let reactHeaders: [Target.Dependency] = [
     .product(name: "ReactHeaders", package: "ReactNative"),
     .product(name: "ReactNativeHeaders", package: "ReactNative"),
     .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
-    .product(name: "ReactAppHeaders", package: "React-GeneratedCode"),
 ]
 
-// SwiftPM cannot mix Swift and Objective-C in one target, so ios/ is split in two.
-// The Swift target is named react_native_wallet, the module name RNWalletManagerBridge.m imports and the one CocoaPods generates.
+// SwiftPM cannot mix Swift and Objective-C in one target, so the Swift sources live in ios/swift.
+// The Swift target has to stay react_native_wallet, it's the module name CocoaPods generates
+// and the one RNWalletManagerBridge.m imports.
 let package = Package(
     name: "react-native-wallet",
     platforms: [.iOS(.v15)],
@@ -25,15 +25,14 @@ let package = Package(
         .target(
             name: "react_native_wallet",
             dependencies: reactHeaders,
-            path: "ios",
-            sources: ["WalletManager.swift", "components", "stucts"],
+            path: "ios/swift",
             swiftSettings: [.define("RCT_NEW_ARCH_ENABLED")]
         ),
         .target(
             name: "react-native-wallet-objc",
-            dependencies: ["react_native_wallet"] + reactHeaders,
+            dependencies: ["react_native_wallet", .product(name: "ReactAppHeaders", package: "React-GeneratedCode")] + reactHeaders,
             path: "ios",
-            sources: ["RNWallet.mm", "RNWalletManagerBridge.m", "RNAddToWalletButtonBridge.m"],
+            exclude: ["swift"],
             publicHeadersPath: ".",
             cSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1")],
             cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))]
