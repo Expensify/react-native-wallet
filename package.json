@@ -117,6 +117,9 @@
     "typescript": "^5.8.3"
   },
   "overrides": {
+    "@expo/cli": {
+      "tar": "^8.0.2"
+    },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "9.0.9"
     },
