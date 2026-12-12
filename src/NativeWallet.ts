@@ -56,6 +56,8 @@ type onPaymentCredentialsRequestPayload = {
   requestId: string;
   serverSessionId: string;
   walletId: string;
+  /** Hardware ID of the device Google selected for this request. */
+  stableHardwareId?: string | null;
   tokenRequestorId: string | null;
   opaquePaymentCard: string;
 };

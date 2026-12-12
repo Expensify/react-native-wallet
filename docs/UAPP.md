@@ -29,7 +29,7 @@ import { addCardToGoogleWallet } from '@expensify/react-native-wallet';
 
 // Define your handler function
 const handlePaymentCredentials = async (data) => {
-  const { requestId, serverSessionId, walletId, opaquePaymentCard } = data;
+  const { serverSessionId, walletId, stableHardwareId, opaquePaymentCard } = data;
 
   // Call your backend to get encrypted credentials
   const response = await fetch('https://your-backend.com/api/wallet/credentials', {
@@ -39,6 +39,7 @@ const handlePaymentCredentials = async (data) => {
       serverSessionId,
       opaquePaymentCard,
       walletId,
+      stableHardwareId,
     }),
   });
 
@@ -86,6 +87,7 @@ Payload received when Google Wallet requests payment credentials during UAPP pro
   requestId: string;               // Unique identifier for this request
   serverSessionId: string;         // Session ID from Google (crucial for backend)
   walletId: string;                // Google Wallet ID
+  stableHardwareId?: string | null; // Hardware ID of the device Google selected
   tokenRequestorId: string | null; // Token Requestor ID of the tokenization target (needed for Visa on Fitbit)
   opaquePaymentCard: string;       // Original OPC from TSP
 }
