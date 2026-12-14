@@ -1,23 +1,18 @@
 #import <PassKit/PassKit.h>
 #import "RNWallet.h"
+#import "RNWalletManagerBridge.h"
 
-#if __has_include(<react_native_wallet/react_native_wallet-Swift.h>)
-#import <react_native_wallet/react_native_wallet-Swift.h>
-#else
-#import <react_native_wallet-Swift.h>
-#endif
-
-@interface RNWallet () <WalletDelegate>
+@interface RNWallet () <RNWalletManagerBridgeDelegate>
 @end
 
 @implementation RNWallet {
-  WalletManager *walletManager;
+  RNWalletManagerBridge *walletManager;
 }
 
 - (instancetype)init {
   self = [super init];
   if(self) {
-    walletManager = [WalletManager new];
+    walletManager = [RNWalletManagerBridge new];
     walletManager.delegate = self;
   }
   return self;
@@ -69,7 +64,7 @@ RCT_REMAP_METHOD(IOSPresentAddPaymentPassView,
     }
 
     dispatch_async(dispatch_get_main_queue(), ^{
-      [self->walletManager IOSPresentAddPaymentPassViewWithCardData:cardDataDict completion:^(OperationResult result, NSDictionary* data) {
+      [self->walletManager IOSPresentAddPaymentPassViewWithCardData:cardDataDict completion:^(RNWalletOperationResult result, NSDictionary* data) {
         [self handleWalletResponse:result data:data resolveValue:data completedBlock:resolve errorPrefix:@"present_payment_pass_view_failed" defaultErrorMessage:@"Failed to present the payment pass view" rejecter:reject];
       }];
     });
@@ -105,7 +100,7 @@ RCT_REMAP_METHOD(IOSHandleAddPaymentPassResponse,
 #endif
 
     dispatch_async(dispatch_get_main_queue(), ^{
-      [self->walletManager IOSHandleAddPaymentPassResponseWithPayload:payloadDict completion:^(OperationResult result, NSDictionary* data) {
+      [self->walletManager IOSHandleAddPaymentPassResponseWithPayload:payloadDict completion:^(RNWalletOperationResult result, NSDictionary* data) {
         [self handleWalletResponse:result data:data resolveValue:data completedBlock:resolve errorPrefix:@"add_card_failed" defaultErrorMessage:@"Failed to add the card to the wallet" rejecter:reject];
       }];
     });
@@ -192,7 +187,7 @@ RCT_REMAP_METHOD(activateAppleWalletPass,
     }
 #endif
 
-    [self->walletManager activateAppleWalletPassWithPassData:passDataDict completion:^(OperationResult result, NSDictionary* data) {
+    [self->walletManager activateAppleWalletPassWithPassData:passDataDict completion:^(RNWalletOperationResult result, NSDictionary* data) {
       [self handleWalletResponse:result data:data resolveValue:@([data[@"success"] boolValue]) completedBlock:resolve errorPrefix:@"activate_card_failed" defaultErrorMessage:@"Failed to activate the Apple Wallet pass" rejecter:reject];
     }];
   } @catch (NSException *exception) {
@@ -256,7 +251,7 @@ RCT_REMAP_METHOD(canAddCardToAppleWallet,
 }
 
 - (NSArray<NSString *> *)supportedEvents {
-  return [WalletManager supportedEvents];
+  return [RNWalletManagerBridge supportedEvents];
 }
 
 - (void)sendEventWithName:(NSString * _Nonnull)name result:(NSDictionary *)result {
@@ -277,14 +272,14 @@ RCT_REMAP_METHOD(canAddCardToAppleWallet,
   reject(type, errorMessage, error);
 }
 
-- (void)handleWalletResponse:(OperationResult)result
+- (void)handleWalletResponse:(RNWalletOperationResult)result
                         data:(NSDictionary *)data
                 resolveValue:(id)resolveValue
               completedBlock:(RCTPromiseResolveBlock)resolve
                  errorPrefix:(NSString *)errorPrefix
          defaultErrorMessage:(NSString *)defaultErrorMsg
                     rejecter:(RCTPromiseRejectBlock)reject {
-  if (result < 3) {
+  if (result < RNWalletOperationResultError) {
     resolve(resolveValue);
   } else {
     NSString *errorMessage = data[@"errorMessage"] ?: defaultErrorMsg ?: @"Operation failed";

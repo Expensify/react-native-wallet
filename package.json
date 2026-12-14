@@ -1,6 +1,6 @@
 {
   "name": "@expensify/react-native-wallet",
-  "version": "0.3.5",
+  "version": "0.3.8",
   "description": "A React Native module designed for seamless integration of Card Push Provisioning into Apple Wallet and Google Wallet, enabling easy and secure addition of payment cards directly from your application.",
   "source": "./src/index.tsx",
   "main": "lib/commonjs/index",
@@ -15,6 +15,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "app.plugin.js",
     "plugins",
     "react-native.config.js",
@@ -199,5 +200,8 @@
     "android": {
       "javaPackageName": "com.expensify.wallet"
     }
+  },
+  "swiftpmConfig": {
+    "name": "react-native-wallet"
   }
 }

@@ -1,3 +1,5 @@
+import Foundation
+
 struct WalletEncryptedPayload {
   let activationData: Data?
   let ephemeralPublicKey: Data?
