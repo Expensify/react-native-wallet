@@ -29,7 +29,7 @@ import { addCardToGoogleWallet } from '@expensify/react-native-wallet';
 
 // Define your handler function
 const handlePaymentCredentials = async (data) => {
-  const { requestId, serverSessionId, walletId, opaquePaymentCard } = data;
+  const { serverSessionId, walletId, stableHardwareId, opaquePaymentCard } = data;
 
   // Call your backend to get encrypted credentials
   const response = await fetch('https://your-backend.com/api/wallet/credentials', {
@@ -39,6 +39,7 @@ const handlePaymentCredentials = async (data) => {
       serverSessionId,
       opaquePaymentCard,
       walletId,
+      stableHardwareId,
     }),
   });
 
@@ -62,10 +63,11 @@ const status = await addCardToGoogleWallet({...cardData, isGoogleOpaquePaymentCa
 
 Your backend needs to:
 
-1. Receive the `serverSessionId`, `opaquePaymentCard`, `walletId`, and `tokenRequestorId`
-2. Call Google's UAPP API with these parameters
-3. Use Google's encryption keys to generate the Google OPC
-4. Return both the TSP OPC and Google OPC to your app. For Visa tokenization on Fitbit, the TSP OPC must include the `tokenRequestorId`, or the request fails
+1. Receive `serverSessionId`, `opaquePaymentCard`, `walletId`, `stableHardwareId`, and `tokenRequestorId`.
+2. If `stableHardwareId` is not `null`, use it as the device ID when you request credentials.
+3. Call Google's UAPP API with the required parameters.
+4. Use Google's encryption keys to generate the Google OPC.
+5. Return both the TSP OPC and Google OPC to your app. For Visa tokenization on Fitbit, the TSP OPC must include the `tokenRequestorId`, or the request fails.
 
 Example backend response:
 ```json
@@ -86,6 +88,7 @@ Payload received when Google Wallet requests payment credentials during UAPP pro
   requestId: string;               // Unique identifier for this request
   serverSessionId: string;         // Session ID from Google (crucial for backend)
   walletId: string;                // Google Wallet ID
+  stableHardwareId: string | null;  // Hardware ID of the device Google selected
   tokenRequestorId: string | null; // Token Requestor ID of the tokenization target (needed for Visa on Fitbit)
   opaquePaymentCard: string;       // Original OPC from TSP
 }

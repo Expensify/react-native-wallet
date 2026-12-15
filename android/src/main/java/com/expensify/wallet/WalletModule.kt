@@ -384,6 +384,7 @@ class WalletModule internal constructor(context: ReactApplicationContext) :
           putString("requestId", requestId)
           putString("serverSessionId", request.serverSessionId)
           putString("walletId", request.walletId)
+          putString("stableHardwareId", request.stableHardwareId)
           putString("tokenRequestorId", request.tokenRequestorId)
           putString("opaquePaymentCard", cardData.opaquePaymentCard)
         }
