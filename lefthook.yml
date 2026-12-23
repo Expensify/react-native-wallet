@@ -5,6 +5,6 @@ pre-commit:
       glob: '*.{js,ts,jsx,tsx}'
       run: npx eslint {staged_files}
     types_root:
-      run: npx tsc --project tsconfig.json --noEmit
+      run: npm exec -- tsrs --project tsconfig.json --noEmit
     types_example:
-      run: npx tsc --project ./apps/basic-example/tsconfig.json --noEmit
+      run: npm exec -- tsrs --project ./apps/basic-example/tsconfig.json --noEmit

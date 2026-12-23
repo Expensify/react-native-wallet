@@ -36,14 +36,14 @@
   ],
   "scripts": {
     "test": "jest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --noEmit",
     "lint": "eslint . --ext .js,.ts,.tsx",
     "lint:root": "eslint . --ext .js,.ts,.tsx --ignore-pattern '/plugins/**/*' --ignore-pattern '/apps/**/*'",
     "clean": "del-cli android/build apps/basic-example/android/build apps/basic-example/android/app/build apps/basic-example/ios/build apps/expo-example/android/build apps/expo-example/ios/build lib plugins/build",
     "prepare": "bob build && npm run build:plugins",
     "build:watch": "nodemon --watch src --ext .ts,.tsx,.css --exec \"rm -f .build_complete && npm run prepare && npm pack && touch .build_complete\"",
     "release": "release-it",
-    "build:plugins": "cd plugins && npx tsc"
+    "build:plugins": "tsrs -p plugins/tsconfig.json"
   },
   "keywords": [
     "react-native",
@@ -114,6 +114,7 @@
     "react-native-builder-bob": "^0.20.0",
     "release-it": "^15.0.0",
     "turbo": "^1.10.7",
+    "tsrs": "7.1.0",
     "typescript": "^5.8.3"
   },
   "overrides": {
@@ -185,7 +186,8 @@
       [
         "typescript",
         {
-          "project": "tsconfig.json"
+          "project": "tsconfig.json",
+          "tsc": "./node_modules/tsrs/bin/tsrs"
         }
       ]
     ]
