@@ -33,4 +33,14 @@ jobs:
         run: npm run typecheck -- --project tsconfig.json
 
       - name: Typecheck common app
-        run: npm run typecheck -- --project apps/common-app/tsconfig.json
+        run: npm run ts-check --workspace apps/common-app
+
+      - name: Typecheck basic example
+        run: npm run ts-check --workspace apps/basic-example
+
+      - name: Install Expo example dependencies
+        working-directory: apps/expo-example
+        run: npm ci
+
+      - name: Typecheck Expo example
+        run: npm run typecheck -- --project apps/expo-example/tsconfig.json
